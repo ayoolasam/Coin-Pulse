@@ -297,6 +297,7 @@ interface defaultPagination {
   currentPage: number;
   totalPages: number;
   hasMorePages: boolean;
+  route?: string;
 }
 
 interface HeaderProps {

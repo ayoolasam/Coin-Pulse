@@ -8,8 +8,9 @@ import {
   CategoriesFallback,
 } from '@/components/home/fallback';
 import Categories from '@/components/home/Categories';
+import { NextPageProps } from '@/types';
 
-const Page = async () => {
+const Page = async ({ searchParams }: NextPageProps) => {
   return (
     <main className="main-container">
       <section className="home-grid">
@@ -24,7 +25,7 @@ const Page = async () => {
 
       <section className="w-full mt-7 space-y-4">
         <Suspense fallback={<CategoriesFallback />}>
-          <Categories />
+          <Categories searchParams={searchParams} />
         </Suspense>
       </section>
     </main>

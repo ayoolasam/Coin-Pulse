@@ -39,27 +39,45 @@ export function formatPercentage(change: number | null | undefined): string {
   return `${formattedChange}%`;
 }
 
+type FormatPriceOptions = {
+  digits?: number;
+};
+
 export function formatPrice(
   value: number | null | undefined,
-  digits?: number
+  options?: FormatPriceOptions
 ): string {
   if (value === null || value === undefined || isNaN(value)) {
-    return '$0.00';
+    return '0';
   }
 
-  const absValue = Math.abs(value);
+  const { digits } = options ?? {};
+  const abs = Math.abs(value);
+  const sign = value < 0 ? '-' : '';
 
-  if (absValue >= 1e9) {
-    return `$${(value / 1e9).toFixed(digits ?? 2)}B`;
-  }
-  if (absValue >= 1e6) {
-    return `$${(value / 1e6).toFixed(digits ?? 2)}M`;
-  }
-  if (absValue >= 1e3) {
-    return `$${(value / 1e3).toFixed(digits ?? 2)}K`;
+  const format = (num: number, d: number) =>
+    num
+      .toFixed(d)
+      .replace(/\.0+$/, '')
+      .replace(/(\.\d*[1-9])0+$/, '$1');
+
+  let formatted: string;
+
+  if (abs >= 1e12) {
+    formatted = `${format(abs / 1e12, digits ?? 2)}T`;
+  } else if (abs >= 1e9) {
+    formatted = `${format(abs / 1e9, digits ?? 2)}B`;
+  } else if (abs >= 1e6) {
+    formatted = `${format(abs / 1e6, digits ?? 2)}M`;
+  } else if (abs >= 1e3) {
+    formatted = `${format(abs / 1e3, digits ?? 2)}K`;
+  } else if (abs > 0 && abs < 1) {
+    formatted = format(abs, digits ?? 6);
+  } else {
+    formatted = format(abs, digits ?? 2);
   }
 
-  return `$${value.toFixed(digits ?? 2)}`;
+  return `${sign}${formatted}`;
 }
 
 export function trendingClasses(value: number) {

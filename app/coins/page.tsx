@@ -91,7 +91,11 @@ const Coins = async ({ searchParams }: NextPageProps) => {
         />
       </div>
       <div className="mt-4">
-        <PaginationDemo currentPage={currentPage} totalPages={estimatedTotalPages} hasMorePages={hasMorePages} />
+        <PaginationDemo
+          currentPage={currentPage}
+          totalPages={estimatedTotalPages}
+          hasMorePages={hasMorePages}
+        />
       </div>
     </main>
   );
