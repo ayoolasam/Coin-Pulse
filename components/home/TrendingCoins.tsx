@@ -29,7 +29,7 @@ const TrendingCoins = async () => {
         const item = coin.item;
 
         return (
-          <Link href={`/coin/${item.id}`} className="flex items-center gap-2">
+          <Link href={`/coins/${item.id}`} className="flex items-center gap-2">
             <Image src={item.large} alt={item.name} width={36} height={36} />
             <p>{item.name}</p>
           </Link>
